@@ -71,7 +71,7 @@ void previsualisation_grille(int taille_grille) {
 void affiche_selection_taille_grille(int taille_grille) {
 	couleur c;
 	char nouv_taille_grille[1];
-	sprintf(nouv_taille_grille, "%d", taille_grille);
+	snprintf(nouv_taille_grille, "%d", taille_grille);
 	c = CouleurParNom("black");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(117,200,"Taille de la grille : ", 2);
