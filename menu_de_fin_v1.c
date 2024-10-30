@@ -11,7 +11,7 @@ void affiche_boutons_result(void) {
 	EffacerEcran(c);
     /*rectangle du J1*/
     DessinerRectangle(70,165,150,50);
-    /*rectangle du J1*/
+    /*rectangle du J2*/
     DessinerRectangle(265,165,150,50); 
     c=CouleurParNom("dark red");
     ChoisirCouleurDessin(c);
