@@ -144,7 +144,9 @@ int main(void) {
 				/* Lance le code d'une partie à 1 joueur */
 			}
 			else if (souris_clique_bouton(150,360,200,50)) {
-				/* Lance le code d'une partie à 2 joueurs */
+				FermerGraphique();
+				partie_a_deux_joueurs(taille_grille);
+				return EXIT_SUCCESS;
 			}
 		}
 		else if (!sous_menu && souris_clique_bouton(150,300,200,50)) {
