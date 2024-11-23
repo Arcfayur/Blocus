@@ -3,11 +3,10 @@
 #include<graph.h>
 
 
-void affiche_boutons_result_joueur_un_win(void) {
 
+
+void affiche_boutons_result_joueur_un_win(void) {
 	couleur c;
-	c = CouleurParNom("white");
-	EffacerEcran(c);
 	c=CouleurParNom("dark red");
 	ChoisirCouleurDessin(c);
 	RemplirRectangle(120,120,55,150);
@@ -20,11 +19,11 @@ void affiche_boutons_result_joueur_un_win(void) {
 	DessinerRectangle(170,375,170,50);
 	c=CouleurParNom("dark red");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(100,50,"GAGNER",2);
+	EcrireTexte(100,50,"VICTOIRE",2);
 	EcrireTexte(100,95,"Joueur 1",2);
 	c=CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(300,50,"PERDU",2);
+	EcrireTexte(300,50,"DEFAITE",2);
 	EcrireTexte(300,145,"Joueur 2",2);
 	c=CouleurParNom("black");
 	ChoisirCouleurDessin(c);
@@ -35,15 +34,13 @@ void affiche_boutons_result_joueur_un_win(void) {
 	c = CouleurParNom("blue");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(200,335, "Rejouer", 2);
+	
 
 }
 
 void affiche_boutons_result_joueur_deux_win(void) {
-
 	couleur c;
-	c = CouleurParNom("white");
-	EffacerEcran(c);
-	c=CouleurParNom("dark bluls");
+	c=CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
 	RemplirRectangle(320,110,55,150);
 	c=CouleurParNom("dark red");
@@ -55,11 +52,11 @@ void affiche_boutons_result_joueur_deux_win(void) {
 	DessinerRectangle(170,375,170,50);
 	c=CouleurParNom("dark red");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(100,50,"PERDU",2);
+	EcrireTexte(100,50,"DEFAITE",2);
 	EcrireTexte(100,145,"Joueur 1",2);
 	c=CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(300,50,"GAGNER",2);
+	EcrireTexte(300,50,"VICTOIRE",2);
 	EcrireTexte(300,95,"Joueur 2",2);
 	c=CouleurParNom("black");
 	ChoisirCouleurDessin(c);
@@ -69,7 +66,8 @@ void affiche_boutons_result_joueur_deux_win(void) {
 	EcrireTexte(190,412, "QUITTER", 2);
 	c = CouleurParNom("blue");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(200,335, "REJOUER", 2);
+	EcrireTexte(200,335, "Rejouer", 2);
+
 
 }
 
@@ -77,22 +75,30 @@ void affiche_boutons_result_joueur_deux_win(void) {
 int resultat(int gagnant) {
 	InitialiserGraphique();
 	CreerFenetre(100,100,500,500);
+	ChargerImageFond("fond.png");
+	
+
 	if (gagnant==1) {
+		
 		affiche_boutons_result_joueur_un_win();
 	}
 	else {
+		
 		affiche_boutons_result_joueur_deux_win();
 	}
     
     while (1) {
-		if (souris_clique_bouton(150,375,150,50)) { 
-			FermerGraphique();
-			return EXIT_SUCCESS;
-		}
-		if (souris_clique_bouton(170,300,170,50)) {
-			FermerGraphique();
-			main();
-			return EXIT_SUCCESS;
+    	
+    	if (SourisCliquee()) {
+			if (souris_clique_bouton(150,375,150,50)) { 
+				FermerGraphique();
+				return EXIT_SUCCESS;
+			}
+			if (souris_clique_bouton(170,300,170,50)) {
+				FermerGraphique();
+				main();
+				return EXIT_SUCCESS;
+			}
 		}
 	} 
     return EXIT_SUCCESS;
