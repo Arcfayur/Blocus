@@ -1,4 +1,4 @@
-jeu : menu_principal_v3.o jeu_principal_v3.o menu_de_fin_v3.o
+mjeu : menu_principal_v3.o jeu_principal_v3.o menu_de_fin_v3.o
 	gcc -ansi -pedantic -o jeu menu_principal_v3.o jeu_principal_v3.o menu_de_fin_v3.o -lgraph
 
 menu_principal_v3.o : menu_principal_v3.c 

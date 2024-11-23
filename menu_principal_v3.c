@@ -132,7 +132,7 @@ int main(void) {
 	previsualisation_grille(taille_grille);
 	affiche_fleches();
 	while (1) {
-		if (sous_menu) { 
+		if (sous_menu && SourisCliquee()) { 
 			if (souris_clique_bouton(150,420,200,50)) {
 				affiche_boutons();
 				affiche_selection_taille_grille(taille_grille);
@@ -141,7 +141,9 @@ int main(void) {
 				sous_menu = 0;
 			}
 			else if (souris_clique_bouton(150,300,200,50)) {
-				/* Lance le code d'une partie à 1 joueur */
+				FermerGraphique();
+				partie_a_un_joueur(taille_grille);
+				return EXIT_SUCCESS;
 			}
 			else if (souris_clique_bouton(150,360,200,50)) {
 				FermerGraphique();
