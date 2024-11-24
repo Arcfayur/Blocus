@@ -6,6 +6,7 @@
 
 
 void affiche_boutons_result_joueur_un_win(void) {
+	/* Affiche l'entièreté de l'écran de victoire dans le cas d'une victoire du joueur 1 */
 	couleur c;
 	c=CouleurParNom("dark red");
 	ChoisirCouleurDessin(c);
@@ -19,8 +20,8 @@ void affiche_boutons_result_joueur_un_win(void) {
 	DessinerRectangle(170,375,170,50);
 	c=CouleurParNom("dark red");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(100,50,"VICTOIRE",2);
-	EcrireTexte(100,95,"Joueur 1",2);
+	EcrireTexte(90,50,"VICTOIRE",2);
+	EcrireTexte(90,95,"Joueur 1",2);
 	c=CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(300,50,"DEFAITE",2);
@@ -28,17 +29,18 @@ void affiche_boutons_result_joueur_un_win(void) {
 	c=CouleurParNom("black");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(230,220,"VS",2);
-	c = CouleurParNom("green");
+	c = CouleurParNom("dark green");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(190,412, "QUITTER", 2);
-	c = CouleurParNom("blue");
+	c = CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(200,335, "Rejouer", 2);
+	EcrireTexte(186,337, "REJOUER", 2);
 	
 
 }
 
 void affiche_boutons_result_joueur_deux_win(void) {
+	/* Affiche l'entièreté de l'écran de victoire dans le cas d'une victoire du joueur 2 */
 	couleur c;
 	c=CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
@@ -52,8 +54,8 @@ void affiche_boutons_result_joueur_deux_win(void) {
 	DessinerRectangle(170,375,170,50);
 	c=CouleurParNom("dark red");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(100,50,"DEFAITE",2);
-	EcrireTexte(100,145,"Joueur 1",2);
+	EcrireTexte(90,50,"DEFAITE",2);
+	EcrireTexte(90,145,"Joueur 1",2);
 	c=CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(300,50,"VICTOIRE",2);
@@ -61,18 +63,20 @@ void affiche_boutons_result_joueur_deux_win(void) {
 	c=CouleurParNom("black");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(230,220,"VS",2);
-	c = CouleurParNom("green");
+	c = CouleurParNom("dark green");
 	ChoisirCouleurDessin(c);
 	EcrireTexte(190,412, "QUITTER", 2);
-	c = CouleurParNom("blue");
+	c = CouleurParNom("dark blue");
 	ChoisirCouleurDessin(c);
-	EcrireTexte(200,335, "Rejouer", 2);
+	EcrireTexte(186,337, "REJOUER", 2);
 
 
 }
 
 
 int resultat(int gagnant) {
+	/* Affiche l'écran de victoire correspondant au vainqueur de la partie */
+	/* Permet de relancer la partie ou de terminer le programme */
 	InitialiserGraphique();
 	CreerFenetre(100,100,500,500);
 	ChargerImageFond("fond.png");

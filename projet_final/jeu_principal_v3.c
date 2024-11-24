@@ -3,6 +3,7 @@
 # include <graph.h>
 
 void dessine_grille(int taille_grille) {
+	/* Trace une grille de 400x400 pixels de taille taille_grille dans la fenêtre */
 	int i;
 	int j;
 	int cote_par_carre = (400/taille_grille);
@@ -29,6 +30,7 @@ int compte_nb_cases_occupees(int grille[9][9], int taille_grille) {
 }
 
 void initialise_grille(int grille[9][9], int taille_grille) {
+	/* Initialise toutes les valeurs de la grille à 0 */
 	int i;
 	int j;
 
@@ -40,7 +42,8 @@ void initialise_grille(int grille[9][9], int taille_grille) {
 }
 
 char* initialiser_sprites(int taille_grille, int sprite_voulu) {
-	/* Le chargement des sprites ne se fait pas dans cette fonction */
+	/* Renvoie les sprites correspondant à la bonne taille de la 
+	grille. Le chargement des sprites ne se fait pas dans cette fonction */
 	char* sprites[4]; 
 	int i;
 
@@ -79,17 +82,10 @@ char* initialiser_sprites(int taille_grille, int sprite_voulu) {
 int choisir_emplacement_pion(int joueur, int grille[9][9], int taille_grille) {
 	/* J1 : Rouge J2 : Bleu */
 	/* Renvoie 1 si le joueur a cliqué sur une case ou non */
-	couleur c;
 	int i,j;
 	int cote_par_carre = (400/taille_grille);
 	char* sprite;
 	int sprite_charge;
-	if (joueur == 1) {
-		c = CouleurParNom("dark red");
-	}
-	else {
-		c = CouleurParNom("dark blue");
-	}
 	for (i = 0; i != taille_grille; i++) {
 		for (j = 0; j != taille_grille; j++) {
 			if (souris_clique_bouton(50 + (cote_par_carre*i), 50 + (cote_par_carre*j), cote_par_carre, cote_par_carre) && grille[i][j] == 0) {
@@ -119,19 +115,10 @@ int choisir_emplacement_pion(int joueur, int grille[9][9], int taille_grille) {
 int choisir_emplacement_croix(int joueur, int grille[9][9], int taille_grille) {
 	/* J1 : Rouge J2 : Bleu */
 	/* Renvoie 1 si le joueur a cliqué sur une case ou non */
-	couleur c;
 	int i,j;
 	int cote_par_carre = (400/taille_grille);
 	char* sprite;
 	int sprite_charge;
-	if (joueur == 1) {
-		c = CouleurParNom("dark red");
-		printf("Red");
-	}
-	else {
-		c = CouleurParNom("dark blue");
-		printf("Blue");
-	}
 	for (i = 0; i != taille_grille; i++) {
 		for (j = 0; j != taille_grille; j++) {
 			if (souris_clique_bouton(50 + (cote_par_carre*i), 50 + (cote_par_carre*j), cote_par_carre, cote_par_carre) && grille[i][j] == 0) {
@@ -165,6 +152,7 @@ int deplacement_valide(int joueur, int pos_deplacement_x, int pos_deplacement_y,
 	int i,j;
 	int pos_joueur_x, pos_joueur_y;
 
+	/* Récupère les coordonnées de la position actuelle du joueur */
 	for (i = 0; i != taille_grille; i++) {
 		for (j = 0; j != taille_grille; j++) {
 			if (grille[i][j] == joueur) {
@@ -201,6 +189,7 @@ int deplacer_pion(int joueur, int grille[9][9], int taille_grille) {
 	char* sprite;
 	int sprite_charge;
 
+	/* Récupère les coordonnées du déplacement souhaité en fonction de l'endroit cliqué par l'utilisateur */
 	for (i = 0; i != taille_grille; i++) {
 		for (j = 0; j != taille_grille; j++) {
 			if (souris_clique_bouton(50 + (cote_par_carre*i), 50 + (cote_par_carre*j), cote_par_carre, cote_par_carre)) {
@@ -210,6 +199,7 @@ int deplacer_pion(int joueur, int grille[9][9], int taille_grille) {
 		}
 	}
 
+	/* Récupère les coordonnées actuelles du joueur */
 	for (i = 0; i != taille_grille; i++) {
 		for (j = 0; j != taille_grille; j++) {
 			if (grille[i][j] == joueur) {
@@ -220,7 +210,6 @@ int deplacer_pion(int joueur, int grille[9][9], int taille_grille) {
 	}
 
 	if (deplacement_valide(joueur, pos_deplacement_x, pos_deplacement_y, grille, taille_grille)) {
-		couleur c;
 		int cote_par_carre = 400/taille_grille;
 		grille[pos_deplacement_x][pos_deplacement_y] = joueur;
 		grille[pos_joueur_x][pos_joueur_y] = 0;
@@ -233,7 +222,6 @@ int deplacer_pion(int joueur, int grille[9][9], int taille_grille) {
 		sprite_charge = ChargerSprite(sprite);
 		AfficherSprite(sprite_charge, 51 + (pos_deplacement_x*cote_par_carre), 50 + (pos_deplacement_y*cote_par_carre));
 		LibererSprite(sprite_charge);
-		ChoisirCouleurDessin(c);
 		ChoisirCouleurDessin(CouleurParNom("white"));
 		RemplirRectangle(50 + (cote_par_carre*pos_joueur_x), 50 + (cote_par_carre*pos_joueur_y), cote_par_carre, cote_par_carre);
 		dessine_grille(taille_grille);
@@ -247,6 +235,7 @@ int deplacement_possible(int joueur, int grille[9][9], int taille_grille) {
 	int i,j;
 	int pos_joueur_x, pos_joueur_y;
 
+	/* Récupère les coordonnées actuelle du joueur */
 	for (i = 0; i != taille_grille; i++) {
 		for (j = 0; j != taille_grille; j++) {
 			if (grille[i][j] == joueur) {
@@ -256,6 +245,7 @@ int deplacement_possible(int joueur, int grille[9][9], int taille_grille) {
 		}
 	}
 
+	/* Vérifie si au moins une des 8 cases adjacentes à celles du joueur est libre */
 	for (i = (pos_joueur_x-1); i != (pos_joueur_x+2); i++) {
 		for (j = (pos_joueur_y-1); j != (pos_joueur_y+2); j++) {
 			if (grille[i][j] == 0 && i < taille_grille && j < taille_grille && i >= 0 && j >= 0) {
@@ -267,15 +257,18 @@ int deplacement_possible(int joueur, int grille[9][9], int taille_grille) {
 }
 
 int choisir_emplacement_pion_ordi(int grille[9][9], int taille_grille) {
+	/* Choisit aléatoirement un emplacement non occupé où placer le pion de l'ordinateur */
 	int pion_x, pion_y;
 	char* sprite;
 	int sprite_charge;
 	int cote_par_carre = 400/taille_grille;
 	srand(time(NULL));
+
 	do {
 		pion_x = (rand() % taille_grille);
 		pion_y = (rand() % taille_grille); 
 	} while (grille[pion_x][pion_y] == 1);
+
 	grille[pion_x][pion_y] = 2;
 	sprite = initialiser_sprites(taille_grille, 1);
 	sprite_charge = ChargerSprite(sprite);
@@ -290,6 +283,7 @@ int choisir_emplacement_pion_ordi(int grille[9][9], int taille_grille) {
 }
 
 void temmps_d_attente_ordi(void) {
+	/* Permet d'attendre 0.5 seconde entre chaque action de l'ordinateur */
 	unsigned long attente = Microsecondes() + 500000L;
 	while (Microsecondes() < attente) {
 		/* Attente */
@@ -297,6 +291,9 @@ void temmps_d_attente_ordi(void) {
 }
 
 void deplacer_pion_ordi(int grille[9][9], int taille_grille) {
+	/* Choisit aléatoirement une position non occupée de la grille
+	dans laquelle déplacer le pion (choisit aléatoirement jusqu'à
+	prendre une case adjacente) */
 	couleur c;
 	char* sprite;
 	int sprite_charge;
@@ -332,6 +329,7 @@ void deplacer_pion_ordi(int grille[9][9], int taille_grille) {
 }
 
 void placer_croix_ordi(int grille[9][9], int taille_grille) {
+	/* Choisit aléatoirement une case non occupée de la grille pour y placer une croix */
 	int pos_croix_x, pos_croix_y;
 	int cote_par_carre = (400/taille_grille);
 	char* sprite;
@@ -354,6 +352,7 @@ void placer_croix_ordi(int grille[9][9], int taille_grille) {
 }
 
 int partie_a_deux_joueurs(int taille_grille) {
+	/* FONCTION PRINCIPALE : Boucle du déroulement d'une partie à deux joueurs */
 	int joueur = 1;
 	int grille[9][9];
 	unsigned long cycle = 20000L;
@@ -368,12 +367,14 @@ int partie_a_deux_joueurs(int taille_grille) {
 	while (compte_nb_cases_occupees(grille, taille_grille) < 2) {
 		if (Microsecondes() > suivant) {
 			suivant = Microsecondes() + cycle;
-		
+
+			/* Texte en bas de grille */
 			if (joueur == 1) {
 
 				ChoisirCouleurDessin(CouleurParNom("dark red"));
 				EcrireTexte(250-(TailleChaineEcran("Tour du Joueur 1",1)/2), 475, "Tour du Joueur 1", 1);
 			}
+			/* Texte en bas de grille */
 			else {
 				ChoisirCouleurDessin(CouleurParNom("white"));
 				RemplirRectangle(0,460,500,25);
@@ -406,70 +407,46 @@ int partie_a_deux_joueurs(int taille_grille) {
 	while ((compte_nb_cases_occupees(grille, taille_grille) < (taille_grille*taille_grille))) {
 		if (Microsecondes() > suivant) {
 			suivant = Microsecondes() + cycle;
+			/* Texte en bas de grille */
 			if (joueur == 1) {
 
 				ChoisirCouleurDessin(CouleurParNom("dark red"));
 				EcrireTexte(250-(TailleChaineEcran("Tour du Joueur 1",1)/2), 475, "Tour du Joueur 1", 1);
 			}
+			/* Texte en bas de grille */
 			else {
 				ChoisirCouleurDessin(CouleurParNom("white"));
 				RemplirRectangle(0,460,500,25);
 				ChoisirCouleurDessin(CouleurParNom("dark blue"));
 				EcrireTexte(250-(TailleChaineEcran("Tour du Joueur 2",1)/2), 475, "Tour du Joueur 2", 1);
 			}
+			if (!deplacement_possible(joueur, grille, taille_grille)) {
+				FermerGraphique();
+				if (joueur == 1) {
+					joueur = 2;
+				}
+				else {
+					joueur = 1;
+				}
+				resultat(joueur);
+				return EXIT_SUCCESS;
+			}
 			if (SourisCliquee()) {
 				int nb_cases = compte_nb_cases_occupees(grille, taille_grille);
 				if (!deplacement_fini) {
-					if (deplacement_possible(joueur, grille, taille_grille)) {
-						deplacement_fini = deplacer_pion(joueur, grille, taille_grille);
-					}
-					else {
-						FermerGraphique();
-						if (joueur == 1) {
-							joueur = 2;
-						}
-						else {
-							joueur = 1;
-						}
-						resultat(joueur);
-						return EXIT_SUCCESS;
-					}
+					deplacement_fini = deplacer_pion(joueur, grille, taille_grille);
 				}
 				else {
-					if (!deplacement_possible(joueur, grille, taille_grille)){
-						FermerGraphique();
-						if (joueur == 1) {
-							joueur = 2;
-						}
-						else {
-							joueur = 1;
-						}
-						resultat(joueur);
-						return EXIT_SUCCESS;
-					}
 					choisir_emplacement_croix(joueur, grille, taille_grille);
 					/* Permet d'éviter de passer au joueur suivant si on clique sur une case non vide */
 					if (nb_cases != compte_nb_cases_occupees(grille, taille_grille)) {
-						if (deplacement_possible(joueur, grille, taille_grille)) {
-							if (joueur == 1) {
-								joueur = 2;
-							}
-							else {
-								joueur = 1;
-							}
-							deplacement_fini = 0;
+						if (joueur == 1) {
+							joueur = 2;
 						}
 						else {
-							FermerGraphique();
-							if (joueur == 1) {
-								joueur = 2;
-							}
-							else {
-								joueur = 1;
-							}
-							resultat(joueur);
-							return EXIT_SUCCESS;
+							joueur = 1;
 						}
+						deplacement_fini = 0;
 					}
 				}
 				ChoisirCouleurDessin(CouleurParNom("white"));
@@ -484,6 +461,7 @@ int partie_a_deux_joueurs(int taille_grille) {
 
 
 int partie_a_un_joueur(int taille_grille) {
+	/* FONCTION PRINCIPALE : Boucle du déroulement d'une partie à un joueur (contre l'ordinateur) */
 	int joueur = 1;
 	int grille[9][9];
 	unsigned long cycle = 20000L;
@@ -498,12 +476,13 @@ int partie_a_un_joueur(int taille_grille) {
 	while (compte_nb_cases_occupees(grille, taille_grille) < 2) {
 		if (Microsecondes() > suivant) {
 			suivant = Microsecondes() + cycle;
-		
+			/* Texte en bas de grille */
 			if (joueur == 1) {
 
 				ChoisirCouleurDessin(CouleurParNom("dark red"));
 				EcrireTexte(250-(TailleChaineEcran("Tour du Joueur 1",1)/2), 475, "Tour du Joueur 1", 1);
 			}
+			/* Texte en bas de grille */
 			else {
 				ChoisirCouleurDessin(CouleurParNom("white"));
 				RemplirRectangle(0,460,500,25);
@@ -534,50 +513,41 @@ int partie_a_un_joueur(int taille_grille) {
 	while ((compte_nb_cases_occupees(grille, taille_grille) < (taille_grille*taille_grille))) {
 		if (Microsecondes() > suivant) {
 			suivant = Microsecondes() + cycle;
+			/* Texte en bas de grille */
 			if (joueur == 1) {
 
 				ChoisirCouleurDessin(CouleurParNom("dark red"));
 				EcrireTexte(250-(TailleChaineEcran("Tour du Joueur 1",1)/2), 475, "Tour du Joueur 1", 1);
 			}
+			/* Texte en bas de grille */
 			else {
 				ChoisirCouleurDessin(CouleurParNom("white"));
 				RemplirRectangle(0,460,500,25);
 				ChoisirCouleurDessin(CouleurParNom("dark blue"));
 				EcrireTexte(250-(TailleChaineEcran("Tour du Joueur 2",1)/2), 475, "Tour du Joueur 2", 1);
 			}
+			if (!deplacement_possible(joueur, grille, taille_grille)) {
+				FermerGraphique();
+				if (joueur == 1) {
+					joueur = 2;
+				}
+				else {
+					joueur = 1;
+				}
+				resultat(joueur);
+				return EXIT_SUCCESS;
+			}
 			if (SourisCliquee() && joueur == 1) {
 				int nb_cases = compte_nb_cases_occupees(grille, taille_grille);
 				if (!deplacement_fini) {
-					if (deplacement_possible(joueur, grille, taille_grille)) {
-						deplacement_fini = deplacer_pion(joueur, grille, taille_grille);
-					}
-					else {
-						FermerGraphique();
-						joueur = 2;
-						resultat(joueur);
-						return EXIT_SUCCESS;
-					}
+					deplacement_fini = deplacer_pion(joueur, grille, taille_grille);
 				}
 				else {
-					if (!deplacement_possible(joueur, grille, taille_grille)){
-						FermerGraphique();
-						joueur = 2;
-						resultat(joueur);
-						return EXIT_SUCCESS;
-					}
 					choisir_emplacement_croix(joueur, grille, taille_grille);
 					/* Permet d'éviter de passer au joueur suivant si on clique sur une case non vide */
 					if (nb_cases != compte_nb_cases_occupees(grille, taille_grille)) {
-						if (deplacement_possible(joueur, grille, taille_grille)) {
-							joueur = 2;
-							deplacement_fini = 0;
-						}
-						else {
-							FermerGraphique();
-							joueur = 2;
-							resultat(joueur);
-							return EXIT_SUCCESS;
-						}
+						joueur = 2;
+						deplacement_fini = 0;
 					}
 				}
 				ChoisirCouleurDessin(CouleurParNom("white"));
@@ -591,11 +561,14 @@ int partie_a_un_joueur(int taille_grille) {
 					placer_croix_ordi(grille, taille_grille);
 					temmps_d_attente_ordi();
 					joueur = 1;
+					ChoisirCouleurDessin(CouleurParNom("white"));
+					RemplirRectangle(0,460,500,25);
 				}
 				else {
 					FermerGraphique();
 					joueur = 1;
 					resultat(joueur);
+					return EXIT_SUCCESS;
 				}
 			}
 		}
