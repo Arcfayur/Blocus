@@ -4,8 +4,7 @@
 
 
 void affiche_boutons_joueurs(void) {
-	/* Initialise le graphique et le ferme SEULEMENT si l'utilisateur ferme la 
-	fenêtre ou appuie sur QUITTER */
+	/* Affiche les boutons du sous-menu */
 	couleur c;
 	c = CouleurParNom("white");
 	EffacerEcran(c);
@@ -26,8 +25,7 @@ void affiche_boutons_joueurs(void) {
 
 
 void affiche_boutons(void) {
-	/* Initialise le graphique et le ferme SEULEMENT si l'utilisateur ferme la 
-	fenêtre ou appuie sur QUITTER */
+	/* Affiche les boutons du menu principal */
 	couleur c;
 	c = CouleurParNom("white");
 	EffacerEcran(c);
@@ -79,6 +77,8 @@ int souris_clique_bouton(int bouton_x, int bouton_y, int largeur, int hauteur) {
 }
 
 void previsualisation_grille(int taille_grille) {
+	/* Affiche une mini-grille pour permettre à l'utilisateur de visualiser la grille de jeu en 
+	fonction de la taille qu'il sélectionne */
 	int i;
 	int j;
 	int cote_par_carre = (102/taille_grille);
@@ -91,6 +91,8 @@ void previsualisation_grille(int taille_grille) {
 }
 
 void affiche_selection_taille_grille(int taille_grille) {
+	/* Affiche les éléments qui permettent de visualiser la taille de la grille sélectionnée */
+	/* Celle-ci n'est modifiable qu'avec les FLECHES DIRECTIONNELLES <- ET -> */
 	couleur c;
 	char nouv_taille_grille[20];
 	sprintf(nouv_taille_grille, "%d", taille_grille);
@@ -109,6 +111,8 @@ void affiche_selection_taille_grille(int taille_grille) {
 }
 
 void affiche_fleches(void) {
+	/* Affiche les flèches à côté de la barre de sélection de grille (purement esthétique, 
+	ne fonctionne pas avec la souris) */
 	ChoisirCouleurDessin(CouleurParNom("black"));
 	/* Flèche gauche */
 	DessinerSegment(105,242, 105,257);
@@ -121,6 +125,8 @@ void affiche_fleches(void) {
 }
 
 int main(void) {
+	/* FONCTION PRINCIPALE : Boucle principale du programme */
+	/* Appelle les fonctions présentes dans jeu_principal_v<X>.c pour lancer une partie */
 	int test = 1;
 	int bouton_taille_x = 114;
 	int taille_grille = 3;
@@ -132,7 +138,9 @@ int main(void) {
 	previsualisation_grille(taille_grille);
 	affiche_fleches();
 	while (1) {
-		if (sous_menu && SourisCliquee()) { 
+		/* Gère le sous menu */
+		if (SourisCliquee() && sous_menu) { 
+			/* Bouton QUITTER */
 			if (souris_clique_bouton(150,420,200,50)) {
 				affiche_boutons();
 				affiche_selection_taille_grille(taille_grille);
@@ -140,17 +148,20 @@ int main(void) {
 				previsualisation_grille(taille_grille);
 				sous_menu = 0;
 			}
+			/* Bouton 1J */
 			else if (souris_clique_bouton(150,300,200,50)) {
 				FermerGraphique();
 				partie_a_un_joueur(taille_grille);
 				return EXIT_SUCCESS;
 			}
+			/* Bouton 2J */
 			else if (souris_clique_bouton(150,360,200,50)) {
 				FermerGraphique();
 				partie_a_deux_joueurs(taille_grille);
 				return EXIT_SUCCESS;
 			}
 		}
+		/* Menu principal : Bouton JOUER */
 		else if (!sous_menu && souris_clique_bouton(150,300,200,50)) {
 			sous_menu = 1;
 			affiche_boutons_joueurs();
@@ -158,11 +169,13 @@ int main(void) {
 			affiche_fleches();
 			previsualisation_grille(taille_grille);
 		}
+		/* Menu principal : Bouton QUITTER */
 		else if (!sous_menu && SourisCliquee() && souris_clique_bouton(150,375,200,50)) {
 				FermerGraphique();
 				return EXIT_SUCCESS;
 		}
 		
+		/* Gère les touches du clavier pour la sélection de la taille de la grille */
 		if (ToucheEnAttente()) {
 			int touche = (Touche());
 			if (touche == XK_Left && taille_grille > 3) {
