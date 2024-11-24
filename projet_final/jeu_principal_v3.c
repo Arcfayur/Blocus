@@ -1,6 +1,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <graph.h>
+# include "menu_de_fin_v3.h"
 
 void dessine_grille(int taille_grille) {
 	/* Trace une grille de 400x400 pixels de taille taille_grille dans la fenêtre */

@@ -1,6 +1,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <graph.h>
+# include "jeu_principal_v3.h"
 
 
 void affiche_boutons_joueurs(void) {
